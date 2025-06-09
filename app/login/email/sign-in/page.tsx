@@ -16,7 +16,7 @@ import { signInWithEmail } from "@/app/supabase/auth/auth";
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
-import { EmailLoginSchema } from "@/app/schemas/Email_Login";
+import { EmailSignInSchema } from "@/app/schemas/Email_Login";
 import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -31,15 +31,15 @@ const page = () => {
              // eslint-disable-next-line react-hooks/rules-of-hooks
         const [loadingEmail,setLoadingEmail] = useState<boolean>(false)
          // eslint-disable-next-line react-hooks/rules-of-hooks
-         const EmailForm = useForm<z.infer<typeof EmailLoginSchema>>({
-           resolver : zodResolver(EmailSchema),
+         const EmailForm = useForm<z.infer<typeof EmailSignInSchema>>({
+           resolver : zodResolver(EmailSignInSchema),
             defaultValues :{
               email : '',
               password : ''
             }
               })
 
-    const handleEmailLogin = async (data : z.infer<typeof EmailLoginSchema> ) => {
+    const handleEmailLogin = async (data : z.infer<typeof EmailSignInSchema> ) => {
     try{
     const loginResponse = await signInWithEmail(data);
       if(loginResponse.error) {
@@ -90,7 +90,7 @@ const page = () => {
                </FormItem>
              )}
            />
-           <Button type="submit" size='lg' className="w-1/2" onClick={()=>handleEmailLogin} loading={loadingEmail}>Submit Here</Button>
+           <Button type="submit" size='lg' className="w-1/2" loading={loadingEmail}>Submit Here</Button>
            
          </form>
        </Form>

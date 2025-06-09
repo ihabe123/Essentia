@@ -5,30 +5,36 @@ import Link from 'next/link'
 import { toast } from 'sonner'
 import { useRouter } from 'next/navigation'
 
-import { useSignIn } from '@clerk/nextjs'
+import { SignIn, useSignIn, useUser } from '@clerk/nextjs'
+import { use } from 'react'
 const page = () => {
     
      // eslint-disable-next-line react-hooks/rules-of-hooks
      const router = useRouter()
       // eslint-disable-next-line react-hooks/rules-of-hooks
-      const {signIn,isLoaded} = useSignIn()
+      const {signIn,isLoaded,setActive} = useSignIn()
+   
      // eslint-disable-next-line react-hooks/rules-of-hooks
  
 
   const handleGoogleLogin = async() => {
-//  const {error} = await signInWithGoogle();
-
-//   if (error) {
-//     toast.error(`Login failed: ${error.message}`);
-//   }
+  const originUrl = window.location.origin;
 if(!isLoaded) return;
-await signIn?.authenticateWithRedirect({
-  strategy :'oauth_google',
-  redirectUrlComplete:'/dashboard',
-  redirectUrl : '/dashboard'
-  })
+
+try{
+  await signIn?.authenticateWithRedirect({
+  strategy: 'oauth_google',
+  redirectUrl: `${originUrl}/callback`,  
+  redirectUrlComplete: `${originUrl}/callback`,
+})
+}catch(e){
+  console.log(`Login attempt failed : ${e}`)
+}
+
+
+
+}
   
-  }
 
 
   
@@ -46,6 +52,7 @@ await signIn?.authenticateWithRedirect({
             <p className="font-medium">Sign In With Email</p>
            </button>
            </Link>
+            {/* <SignIn path="/sign-in" routing="path" /> */}
           </div>
   )
 }

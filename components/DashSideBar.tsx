@@ -3,13 +3,20 @@
 import Image from 'next/image'
 import { House, Inbox, LogOut, Plus, UserRoundPlus } from 'lucide-react'
 import { DropdownMenu, DropdownMenuContent,DropdownMenuItem,DropdownMenuLabel,DropdownMenuSeparator,DropdownMenuTrigger } from './ui/dropdown-menu'
-import { useClerk } from '@clerk/nextjs'
+import { useClerk, useUser } from '@clerk/nextjs'
+import { Avatar, AvatarImage } from './ui/avatar'
+import { checkIfUserExistInDb } from '@/app/supabase/auth/auth'
+import { redirect } from 'next/navigation'
+import { toast } from 'sonner'
 
 // import { Button } from './ui/button'
 const DashSideBar = () => {
   const {signOut} = useClerk()
+  const {user} = useUser()
+  
+
   return (
-   <aside className='border-r border-slate-300 shadow w-[280px] pt-5 px-5 pb-2 relative '>
+   <aside className='border-r border-slate-300 shadow w-[280px] pt-5 px-2 pb-2 relative '>
        <div className="flex gap-5 items-center justify-center mb-10 ">
                     <Image src='/logo.png' alt="logo" width={40} height={40} />
                     <h1 className="font-semibold text-xl">Essentia</h1>
@@ -26,17 +33,26 @@ const DashSideBar = () => {
          <button className='btn-sidebar'>
             <Inbox className='text-primary'/> Inbox
         </button>
-         <button className='btn-sidebar'>
-            <UserRoundPlus className='text-primary'/> Invite a friend
+         <button className='btn-sidebar' onClick={()=>{redirect('/dashboard/invite')}}>
+            <UserRoundPlus className='text-primary' /> Invite a friend
+        </button>
+        <button className='btn-sidebar' onClick={async()=>{
+            const isExist = await checkIfUserExistInDb(user?.id);
+            console.log(`User is Exist in Db : ${isExist}`);
+
+        }}  >
+            test
         </button>
         </div>
        <DropdownMenu >
-        <DropdownMenuTrigger asChild className=''  >
+        <DropdownMenuTrigger asChild  >
              <div className='flex items-center gap-2 w-fit absolute bottom-3 transform duration-150 hover:scale-95 cursor-pointer '>
-            <div className='w-8 h-8 bg-primary rounded-full'/>
+            <Avatar>
+                <AvatarImage src={user?.imageUrl}/>
+            </Avatar>
             <div>
-                <h1 className='font-bold'>IHABE BAISSA</h1>
-                <p className='text-sm text-gray-400'>ihabe.baissa@gmail.com</p>
+                <h1 className='font-bold'>{user?.fullName || ''}</h1>
+                <p className='text-sm text-gray-400'>{user?.primaryEmailAddress?.emailAddress || ''}</p>
             </div>
         </div>
         </DropdownMenuTrigger>
@@ -46,7 +62,15 @@ const DashSideBar = () => {
     <DropdownMenuItem>Profile</DropdownMenuItem>
     <DropdownMenuItem>Billing</DropdownMenuItem>
     <DropdownMenuItem>Team</DropdownMenuItem>
-    <DropdownMenuItem onClick={()=>signOut({redirectUrl:'/login'})}>
+    <DropdownMenuItem onClick={async()=>{
+        const res = await fetch('http://localhost:3000/api/manageMetadata',{method:'GET'});
+        
+        if(res.status === 200){
+            signOut({redirectUrl:'/login'})
+        }else{
+            toast.error('Cannot update status metadata')
+        }
+    }}>
         <LogOut className='text-primary '/>
         LogOut
     </DropdownMenuItem>

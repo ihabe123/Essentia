@@ -1,17 +1,34 @@
+'use client';
 import StatCard from '@/components/StatCard'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import UserTodo from '@/components/User/UserTodo'
+import { useUser } from '@clerk/nextjs'
+import { useQuery } from '@tanstack/react-query';
 import {  Plus } from 'lucide-react'
-import React from 'react'
+
+import { getInvitations } from '../actions/invitations.actions';
+import OnlineBadge from '@/components/badge/OnlineBadge';
 
 
-const page = async() => {
+const page = () => {
    
+   // eslint-disable-next-line react-hooks/rules-of-hooks
+   const {user} = useUser()
+   // eslint-disable-next-line react-hooks/rules-of-hooks
+   const invitations = useQuery({
+      queryKey:['invitations'],
+      queryFn:()=>getInvitations(user?.id),
+      enabled: !!user?.id,
+      // refetchOnWindowFocus:false
+   })
+ 
+   
+   
+  
   return (
     <section className='py-5 px-10  w-full h-full border space-y-5'>
        <div className='justify-between flex w-full  '>
-         <h1 className='text-2xl font-bold'>Welcome <span className='text-primary'>Ihabe</span></h1>
+         <h1 className='text-2xl font-bold'>Welcome <span className='text-primary'>{user?.firstName}</span></h1>
        <Button className='rounded-md'><Plus/> Create</Button>
        </div>
       
@@ -44,12 +61,22 @@ const page = async() => {
        </div>
        <h1 className='text-primary text-2xl font-bold'>Invitations status</h1>
         <div className=' grid gap-3'>
-       <UserTodo
-          image='/user.jfif'
-          name='John Smith'
-          text='My friend'
-          btnAction={<Badge className='bg-green-100 border-green-500 px-4 text-green-500'>Success</Badge>}
+         {invitations.isFetching ? <h1>pending...</h1>
+         : 
+         invitations.data?.map((inv,index)=>(
+            <UserTodo
+            key={index}
+          image={inv.imageUrl}
+          name={inv.fullName ?? ''}
+          text={inv.status}
+          btnAction={<OnlineBadge status={inv.online ===true ? 'online' : 'offline'}/>}
+
        />
+
+         ))
+         
+         }
+       
        
        
        </div>
@@ -83,6 +110,7 @@ const page = async() => {
           btnAction={<Button size='sm' className='bg-secondary px-4'>Inbox</Button>}
        />
           </div>
+          
           
         </div>
        </main>

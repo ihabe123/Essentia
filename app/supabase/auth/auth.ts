@@ -1,7 +1,10 @@
 
-import { EmailSchema } from "@/app/schemas/Email_Login"
+
 import { supabase } from "../client/client"
 import { z } from "zod"
+import { User } from "@clerk/nextjs/server"
+import { EmailSignInSchema } from "@/app/schemas/Email_Login";
+
 // import { CreateAuthCookie } from "../cookies/auth"
 
 
@@ -20,7 +23,7 @@ export const signInWithGoogle = async() => {
 }
 
 
-export const signInWithEmail = async(data:z.infer<typeof EmailSchema>)=>{
+export const signInWithEmail = async(data:z.infer<typeof EmailSignInSchema>)=>{
     
     const {error,data:l} = await supabase.auth.signInWithPassword({
         email : data.email,
@@ -33,4 +36,26 @@ export const signInWithEmail = async(data:z.infer<typeof EmailSchema>)=>{
     }
     
 
+}
+
+export const addUserInDB = async(user:User) => {
+ const {error} =  await supabase.from('users').insert({
+    'userId' : user?.id,
+    'username':user?.fullName,
+    'email' : user.primaryEmailAddress?.emailAddress,
+    'createdAt' : new Date(user.createdAt),
+    'provider' : 'google'
+
+   })
+   return {error:error}
+   
+
+
+
+}
+export async function checkIfUserExistInDb(userId:string|undefined|null) {
+  const {data} = await supabase.from('users').select('userId').eq('userId',userId);
+  return !!data?.length;
+
+    
 }

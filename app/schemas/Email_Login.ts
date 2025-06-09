@@ -2,7 +2,7 @@
 
 import { z } from "zod"
 
-export const EmailLoginSchema = z.object({
+export const EmailSignInSchema = z.object({
     email : z.string().email({message : 'Invalid Email Format'}),
     password : z.string().min(5,'Short Password')
 })

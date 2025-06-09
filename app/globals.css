@@ -4,6 +4,15 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --text-success: #065F46;
+  --bg-success: #D1FAE5;
+  --text-error: #7F1D1D;
+  --bg-error: #FECACA;
+  --text-neutral: #374151;
+  --bg-neutral: #F3F4F6;
+  --text-pending: #1E40AF;
+  --bg-pending: #DBEAFE;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
@@ -44,6 +53,7 @@
 }
 
 :root {
+ 
   --radius: 0.625rem;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
@@ -100,6 +110,39 @@
 .btn-sidebar{
   @apply bg-white border border-secondary text-black  font-semibold w-full flex p-3 rounded-lg cursor-pointer hover:bg-white/90 gap-3 text-left items-center ;
 }
+
+/* badge colors */
+.text-success {
+  color: var(--text-success);
+}
+.bg-success {
+  background-color: var(--bg-success);
+}
+
+.text-error {
+  color: var(--text-error);
+}
+.bg-error {
+  background-color: var(--bg-error);
+}
+
+.text-pending {
+  color: var(--text-pending);
+}
+.bg-pending {
+  background-color: var(--bg-pending);
+}
+
+.text-neutral {
+  color:var(--text-neutral);
+}
+.bg-neutral {
+  background-color: var(--bg-neutral);
+}
+
+/* etc. */
+
+
 .dark {
   --sidebar: oklch(0.205 0 0);
   --sidebar-foreground: oklch(0.985 0 0);
