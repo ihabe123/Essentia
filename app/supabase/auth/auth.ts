@@ -41,7 +41,7 @@ export const signInWithEmail = async(data:z.infer<typeof EmailSignInSchema>)=>{
 export const addUserInDB = async(user:User) => {
  const {error} =  await supabase.from('users').insert({
     'userId' : user?.id,
-    'username':user?.fullName,
+    'username':user?.fullName ?? user.username,
     'email' : user.primaryEmailAddress?.emailAddress,
     'createdAt' : new Date(user.createdAt),
     'provider' : 'google'

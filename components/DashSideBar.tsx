@@ -51,7 +51,7 @@ const DashSideBar = () => {
                 <AvatarImage src={user?.imageUrl}/>
             </Avatar>
             <div>
-                <h1 className='font-bold'>{user?.fullName || ''}</h1>
+                <h1 className='font-bold'>{user?.fullName || user?.username}</h1>
                 <p className='text-sm text-gray-400'>{user?.primaryEmailAddress?.emailAddress || ''}</p>
             </div>
         </div>
