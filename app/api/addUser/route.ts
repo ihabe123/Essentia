@@ -4,10 +4,10 @@ import { NextRequest, NextResponse } from "next/server";
 ;
 
 export async function GET(req:NextRequest) {
-  const origin = req.headers.get('origin') || req.headers.get('referer') || ''
+  
   const secret = req.headers.get('api-secret')
   
-  if(origin.includes('http://localhost:3000/') && secret === process.env.API_SECRET_KEY){
+  if(secret === process.env.API_SECRET_KEY){
  
            const {userId} = await auth()
             const userExistInDb = await checkIfUserExistInDb(userId);

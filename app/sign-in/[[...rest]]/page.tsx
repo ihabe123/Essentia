@@ -3,8 +3,10 @@ import React from 'react'
 
 const page = () => {
   return (
-   
-            <SignIn fallbackRedirectUrl='/callback'  />
+   <main className='login-background flex items-center justify-center'>
+
+     <SignIn fallbackRedirectUrl='/callback'  />
+   </main>
     
   )
 }

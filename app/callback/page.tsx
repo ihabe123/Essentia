@@ -10,13 +10,14 @@ const page = () => {
     const [error,setError] = useState<string>('')
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const router = useRouter()
+  
+   
      // eslint-disable-next-line react-hooks/rules-of-hooks
    useEffect(()=>{
     const fetchApi = async() =>{
          const res = await fetch('http://localhost:3000/api/addUser',{
         method:'GET',
         headers:{
-            'origin' :'http://localhost:3000/',
         'api-secret':process.env.API_SECRET_KEY
       }, })
       if(res.redirected){redirect(res.url)}

@@ -6,7 +6,8 @@ const nextConfig: NextConfig = {
   SUPABASE_KEY : process.env.SUPABASE_KEY,
   NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY : process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY,
   CLERK_SECRET_KEY:process.env.CLERK_SECRET_KEY,
-  API_SECRET_KEY:process.env.API_SECRET_KEY
+  API_SECRET_KEY:process.env.API_SECRET_KEY,
+  NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL
  },
  images:{
     remotePatterns: [
