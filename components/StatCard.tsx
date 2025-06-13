@@ -1,4 +1,4 @@
-import React from 'react'
+
 interface cardProps {
     type :'incomplete' | 'complete',
     statNumber : number,

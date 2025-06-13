@@ -18,7 +18,7 @@ const page = () => {
          const res = await fetch('http://localhost:3000/api/addUser',{
         method:'GET',
         headers:{
-        'api-secret':process.env.API_SECRET_KEY
+        'api-secret':process.env.API_SECRET_KEY || '',
       }, })
       if(res.redirected){redirect(res.url)}
       const {Error} = await res.json();

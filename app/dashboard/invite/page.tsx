@@ -6,18 +6,20 @@ import { useUser } from "@clerk/nextjs"
 
 import { User } from "@clerk/nextjs/server"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
-import { useEffect, useMemo } from "react"
+import { useEffect } from "react"
 
 
 const page = () => {
+// eslint-disable-next-line react-hooks/rules-of-hooks
 const queryClient = useQueryClient()
+// eslint-disable-next-line react-hooks/rules-of-hooks
   const {user:currentUser} = useUser()
     const fetshUsers = async()=>{
          const res = await fetch('http://localhost:3000/api/getUsers',{
         method:'GET',     
         headers:{
             'origin' :'http://localhost:3000/',
-        'api-secret':process.env.API_SECRET_KEY
+        'api-secret':process.env.API_SECRET_KEY || ''
         }
     })
 
@@ -32,6 +34,7 @@ const queryClient = useQueryClient()
   queryFn:fetshUsers
  })
 
+ // eslint-disable-next-line react-hooks/rules-of-hooks
  useEffect(()=>{
    if (
   

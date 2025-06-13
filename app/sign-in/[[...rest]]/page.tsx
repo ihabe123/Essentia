@@ -4,7 +4,9 @@ import { SignIn, useSignIn, useSignUp } from '@clerk/nextjs'
 import React from 'react'
 
 const page = () => {
+  // eslint-disable-next-line react-hooks/rules-of-hooks
   const {signUp} = useSignUp()
+  // eslint-disable-next-line react-hooks/rules-of-hooks
   const {signIn} = useSignIn()
   const handleSignUp = async()=>{
     await signUp?.authenticateWithRedirect({

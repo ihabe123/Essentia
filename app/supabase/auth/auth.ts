@@ -2,7 +2,7 @@
 
 import { supabase } from "../client/client"
 import { z } from "zod"
-import { User } from "@clerk/nextjs/server"
+import {  User } from "@clerk/nextjs/server"
 import { EmailSignInSchema } from "@/app/schemas/Email_Login";
 
 // import { CreateAuthCookie } from "../cookies/auth"
@@ -39,6 +39,7 @@ export const signInWithEmail = async(data:z.infer<typeof EmailSignInSchema>)=>{
 }
 
 export const addUserInDB = async(user:User) => {
+
  const {error} =  await supabase.from('users').insert({
     'userId' : user?.id,
     'username':user?.fullName ?? user.username,

@@ -11,7 +11,7 @@ const HomeNavbar = () => {
                </div>
                <div className="gap-3 flex items-center">
                 <Button size='lg'>Get started</Button>
-                <Link href='/sign-in'>
+                <Link href='/account/sign-in'>
                 <Button variant='outline'>sign in</Button>
                 </Link>
                </div>

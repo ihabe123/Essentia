@@ -14,6 +14,7 @@ import { useState } from "react";
 import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "../ui/input-otp";
 import { useRouter } from "next/navigation";
 
+
 const EmailForm = ({type}:{type:'sign-in'|'sign-up'}) => {
 
 
@@ -58,9 +59,14 @@ const EmailForm = ({type}:{type:'sign-in'|'sign-up'}) => {
         
         if(result?.status ==='complete'){
           setActive({session:result.createdSessionId})
+          router.push('/dashboard')
         }
-      }catch(e:any){
-        toast.error(`Login failed : ${e.message}`)
+      }catch(e: unknown){
+        if (e && typeof e === "object" && "message" in e) {
+          toast.error(`Login failed : ${(e as { message: string }).message}`)
+        } else {
+          toast.error("Login failed: Unknown error")
+        }
       }
       
     }
@@ -199,7 +205,11 @@ const EmailForm = ({type}:{type:'sign-in'|'sign-up'}) => {
             router.push('/callback')
           }
           }catch(e){
-            toast.error(`Error : ${e.message}`)
+            if (e && typeof e === "object" && "message" in e) {
+              toast.error(`Error : ${(e as { message: string }).message}`)
+            } else {
+              toast.error("An unknown error occurred")
+            }
           }
           
 

@@ -66,7 +66,7 @@ const DashSideBar = () => {
         const res = await fetch('http://localhost:3000/api/manageMetadata',{method:'GET'});
         
         if(res.status === 200){
-            signOut({redirectUrl:'/login'})
+            signOut({redirectUrl:'/account/sign-in'})
         }else{
             toast.error('Cannot update status metadata')
         }

@@ -1,9 +1,9 @@
 import { User } from '@clerk/nextjs/server'
 import { Menu } from 'lucide-react'
-import { Button } from '../ui/button'
+
 import { Avatar, AvatarFallback } from '../ui/avatar'
 import { AvatarImage } from '@radix-ui/react-avatar'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from '../ui/dropdown-menu'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '../ui/dropdown-menu'
 import { sendInvitation } from '@/app/actions/invitations.actions'
 import { useUser } from '@clerk/nextjs'
 import { toast } from 'sonner'

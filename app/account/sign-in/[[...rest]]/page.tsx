@@ -34,7 +34,8 @@ if(isEmailProvider){
       <EmailForm type='sign-in'/>
   )
 }else{
-              <div>
+            return(
+                <div className="w-full h-fit">
                 <button className="btn-login font-semibold" onClick={handleGoogleSignIn}>
                 <Image src='/icons/google.svg' alt="google" width={30} height={30}/>
                 sign in with Google
@@ -45,7 +46,9 @@ if(isEmailProvider){
                 <Image src='/icons/email.png' alt="google" width={30} height={30}/>
                 sign in with email
              </button>
+             <div id="clerk-captcha"></div>
              </div>
+            )
 
 }
   
